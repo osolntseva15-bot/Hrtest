@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#256569">
+<title>Студент Финансового университета — учебная вакансия</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #eef2fb;
+  --ink: #0c2145;
+  --navy: #091d42;
+  --blue: #224fae;
+  --gold: #ffd46d;
+  --line: #cdd8ec;
+  --muted: #435674;
+  --shell: 1184px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(168deg, #f7f9ff, var(--paper) 48%, #e6edfa);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+button, a { color: inherit; }
+button { font: inherit; }
+a { text-underline-offset: .22em; }
+button:focus-visible, a:focus-visible { outline: 3px solid #3772e8; outline-offset: 4px; }
+.shell { max-width: var(--shell); margin: 0 auto; width: calc(100% - 88px); }
+.site-header { padding: 23px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.identity { display: flex; align-items: center; gap: 12px; line-height: 1.18; }
+.identity b, .identity small { display: block; }
+.identity b { font-size: 15px; letter-spacing: -.025em; }
+.identity small { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.mark { width: 36px; height: 36px; flex: none; display: flex; gap: 3px; align-items: flex-end; justify-content: center; padding-bottom: 8px; border-radius: 9px; background: var(--navy); }
+.mark i { display: block; width: 3px; height: 9px; background: #e9f1ff; transform: skewX(-17deg); }
+.mark i:nth-child(2) { height: 14px; background: #a9c5ff; }
+.mark i:last-child { height: 20px; background: var(--gold); }
+.site-link { color: var(--blue); font-size: 14px; font-weight: 650; text-decoration: none; }
+.site-link:hover { text-decoration: underline; }
+.screen { display: none; }
+.screen.on { display: block; animation: appear .24s ease-out; }
+@keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1.02fr 1fr; min-height: 520px; background: var(--navy); border-radius: 25px; box-shadow: 0 16px 36px #152b5b20; }
+.hero-copy { position: relative; z-index: 1; align-self: center; padding: 52px clamp(36px, 5vw, 72px); color: #fff; }
+.eyebrow { margin: 0 0 20px; font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.hero .eyebrow { color: #afc8ff; }
+.hero h1 { margin: 0 0 20px; font-size: clamp(58px, 8vw, 108px); line-height: .88; font-weight: 830; letter-spacing: -.062em; }
+.hero h1 span { color: var(--gold); }
+.lead { max-width: 345px; margin: 0; color: #e0e9fb; font-size: clamp(16px, 1.55vw, 20px); line-height: 1.47; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; margin-top: 29px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 13px; min-height: 48px; padding: 11px 19px; border: 1px solid transparent; border-radius: 9px; font-size: 15px; font-weight: 700; line-height: 1.25; text-decoration: none; text-align: center; cursor: pointer; transition: background .16s ease, box-shadow .16s ease; }
+.btn.primary { color: #102449; background: var(--gold); }
+.btn.primary:hover { background: #ffe198; box-shadow: 0 4px 16px #f4ba3140; }
+.hero .btn.primary { padding-inline: 21px; }
+.btn.line { color: var(--blue); background: transparent; border-color: var(--line); }
+.btn.line:hover { background: #e9f0fd; }
+.text-button { padding: 4px 0; border: 0; background: transparent; text-decoration: underline; text-underline-offset: .24em; font-weight: 630; cursor: pointer; }
+.hero .text-button { color: #dce8ff; font-size: 14px; }
+.hero .text-button:hover { color: #fff; }
+.meta { margin: 17px 0 0; color: #b7c8e8; font-size: 13px; }
+.hero-art { position: relative; display: block; min-width: 0; }
+.hero-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 54% 46%; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy), transparent 25%); pointer-events: none; }
+.role-heading { margin: 32px 0 15px; font-size: 21px; letter-spacing: -.035em; }
+.roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; padding: 0; margin: 0; list-style: none; }
+.role { min-height: 98px; display: grid; align-content: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 13px; background: #f8faff; }
+.role b { display: flex; align-items: center; gap: 8px; }
+.role small { color: var(--muted); margin: 4px 0 0 18px; font-size: 13px; }
+.dot { width: 10px; height: 10px; display: inline-block; flex: none; border-radius: 50%; }
+.site-footer { margin-top: 34px; padding: 14px 0 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.quiz-panel { max-width: 760px; margin: 24px auto 0; background: #f9fbff; border: 1px solid var(--line); padding: clamp(23px, 5vw, 54px); border-radius: 24px; box-shadow: 0 12px 32px #152b5b13; }
+.top { display: flex; align-items: center; gap: 13px; margin: 0 0 30px; }
+.back { flex: none; width: 44px; height: 44px; border: 1px solid var(--line); background: #fff; border-radius: 9px; font-size: 22px; cursor: pointer; }
+.back:disabled { opacity: .46; cursor: default; }
+.bar { width: 100%; height: 7px; background: #e2eafa; overflow: hidden; border-radius: 8px; }
+.bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: inherit; transition: width .22s ease-out; }
+.count { font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; color: var(--muted); font-size: 14px; font-weight: 700; }
+.q { margin: 0 0 26px; font-size: clamp(24px, 4vw, 39px); line-height: 1.12; letter-spacing: -.045em; }
+.opts { display: grid; gap: 10px; }
+.opt { position: relative; min-height: 59px; width: 100%; border: 1px solid var(--line); padding: 13px 15px 13px 46px; background: #fff; font-size: 16px; text-align: left; border-radius: 11px; cursor: pointer; }
+.opt::before { content: ""; position: absolute; top: 50%; left: 16px; width: 16px; height: 16px; border: 1px solid #8195be; border-radius: 50%; transform: translateY(-50%); }
+.opt:not(:disabled):hover { background: #edf3ff; border-color: #9eb7e8; }
+.opt.sel { background: #e7efff; border-color: #4270c8; }
+.opt.sel::before { box-shadow: inset 0 0 0 4px #fff; border-color: #3970d6; background: #3970d6; }
+.result-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+.res-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: 248px; background: var(--navy); background-image: linear-gradient(118deg, #07173670, #07173630); color: #fff; padding: clamp(22px, 5vw, 54px); border-radius: 19px; }
+.res-card::after { content: ""; position: absolute; z-index: -1; width: 405px; height: 405px; right: -160px; bottom: -240px; border-radius: 50%; border: 1px solid #c1d9ff30; box-shadow: 0 0 0 33px #c1d9ff17, 0 0 0 66px #c1d9ff10, 0 0 0 99px #c1d9ff0a; }
+.res-card .eyebrow { color: #e1ecff; margin-bottom: 15px; }
+.res-card h2 { font-size: clamp(41px, 7vw, 85px); font-weight: 825; line-height: .99; letter-spacing: -.06em; margin: 0 0 12px; overflow-wrap: anywhere; }
+.res-card .tag { color: #fff0c1; font-size: clamp(16px, 2.2vw, 21px); font-weight: 650; }
+.box { padding: clamp(19px, 3vw, 29px); background: #f9fbff; border: 1px solid var(--line); border-radius: 18px; }
+.box h3 { margin: 0 0 10px; font-size: 20px; letter-spacing: -.03em; }
+.box p, .box ul { margin: 0; color: var(--muted); }
+.box ul { padding-left: 19px; }
+.box li + li { margin-top: 6px; }
+.summary-card { grid-column: 1 / -1; }
+.mix { align-content: center; }
+.mix .row { display: grid; grid-template-columns: 94px 1fr 42px; align-items: center; gap: 9px; margin: 9px 0; font-size: 14px; }
+.mix .track { height: 8px; background: #e1e9fa; overflow: hidden; border-radius: 10px; }
+.mix .track i { display: block; height: 100%; border-radius: inherit; }
+.mix .pct { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+.admission { display: flex; align-items: center; justify-content: space-between; gap: 18px; background: var(--navy); color: #fff; margin-top: 14px; padding: 20px clamp(19px, 3vw, 29px); border-radius: 15px; }
+.admission h3 { margin: 0; font-size: clamp(18px, 2.6vw, 25px); letter-spacing: -.035em; }
+.admission p { margin: 3px 0 0; color: #d0ddf6; font-size: 14px; }
+.admission .btn { flex: none; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 2; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 9px; opacity: 0; transition: opacity .16s ease; pointer-events: none; }
+.toast.on { opacity: 1; }
+@media (max-width: 850px) {
+  .shell { width: calc(100% - 48px); }
+  .hero { min-height: 450px; grid-template-columns: 1.1fr 1fr; }
+  .hero-copy { padding: 40px 32px; }
+  .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 610px) {
+  .shell { width: calc(100% - 28px); }
+  .site-header { padding: 13px 0 15px; }
+  .site-link { text-align: right; font-size: 12px; }
+  .identity { gap: 8px; }
+  .identity b { font-size: 13px; }
+  .identity small { font-size: 11px; }
+  .hero { display: flex; flex-direction: column; min-height: auto; border-radius: 19px; }
+  .hero-art { order: -1; height: clamp(204px, 55vw, 320px); }
+  .hero-art img { object-position: center 35%; }
+  .hero-art::after { background: linear-gradient(0deg, var(--navy), transparent 34%); }
+  .hero-copy { width: 100%; padding: 6px 21px 26px; align-self: start; }
+  .eyebrow { margin-bottom: 13px; }
+  .hero h1 { font-size: clamp(48px, 13vw, 76px); margin-bottom: 13px; }
+  .hero h1 br { display: none; }
+  .hero-actions { margin-top: 21px; gap: 8px 14px; }
+  .role-heading { margin-top: 24px; }
+  .roles { gap: 9px; }
+  .role { padding: 10px 11px; min-height: 78px; }
+  .quiz-panel { margin-top: 4px; }
+  .result-grid { grid-template-columns: minmax(0, 1fr); }
+  .res-card { min-height: 170px; }
+  .admission { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+<style>
+:root {
+  --brand: #256569;
+  --brand-link: #006b80;
+  --brand-bright: #0098af;
+  --brand-tint: #d3f0ef;
+  --paper: #f3f8f7;
+  --ink: #183637;
+  --navy: var(--brand);
+  --blue: var(--brand-link);
+  --line: #cddcda;
+  --muted: #405b5b;
+  --shell: 1120px;
+}
+body { background: var(--paper); }
+button:focus-visible, a:focus-visible { outline-color: var(--brand-link); }
+.site-header { padding: 21px 0; border-bottom: 1px solid var(--brand); }
+.site-link { color: var(--brand-link); }
+.identity .mark { width: 35px; height: 35px; padding: 0; align-items: center; border-radius: 3px; font-size: 15px; font-weight: 850; color: #fff; letter-spacing: -.08em; }
+.identity b { font-size: 15px; }
+.identity small { font-size: 12px; }
+.vacancy-path { margin: 24px 0 17px; color: var(--muted); font-size: 13px; }
+.vacancy-path span { padding: 0 7px; color: var(--brand); }
+.vacancy-grid { display: grid; grid-template-columns: minmax(0, 1fr) 308px; align-items: start; gap: 48px; }
+.vacancy-title { margin: 0; font-size: clamp(40px, 5.3vw, 71px); line-height: .99; font-weight: 810; letter-spacing: -.063em; text-wrap: balance; }
+.vacancy-subtitle { margin: 13px 0 20px; font-size: clamp(18px, 2.45vw, 26px); line-height: 1.2; color: var(--blue); font-weight: 680; letter-spacing: -.025em; }
+.vacancy-facts { margin: 0; border-block: 1px solid var(--line); padding: 6px 0; }
+.vacancy-facts div { display: grid; grid-template-columns: 90px 1fr; gap: 5px 13px; padding: 6px 0; }
+.vacancy-facts dt { color: var(--muted); font-size: 14px; }
+.vacancy-facts dd { margin: 0; font-weight: 650; font-size: 14px; }
+.vacancy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 18px 0 22px; }
+.btn { border-radius: 5px; }
+.btn.primary { color: #fff; background: var(--brand-link); }
+.btn.primary:hover { color: #fff; background: #00596a; box-shadow: none; }
+.btn.line:hover { background: #e4f2f1; }
+.vacancy-actions .btn { padding-inline: 21px; }
+.vacancy-actions small { color: var(--muted); font-size: 13px; }
+.vacancy-body { border-top: 1px solid var(--line); padding-top: 21px; }
+.vacancy-body h2 { margin: 0 0 7px; font-size: 22px; line-height: 1.2; letter-spacing: -.035em; }
+.vacancy-body p { margin: 0; color: var(--muted); }
+.vacancy-details { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; margin-top: 22px; }
+.vacancy-offer { margin-top: 22px; }
+.vacancy-body ul { list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: 14px; }
+.vacancy-body li { position: relative; padding-left: 15px; }
+.vacancy-body li::before { content: ""; position: absolute; top: .7em; left: 0; width: 6px; height: 1px; background: var(--blue); }
+.vacancy-body li + li { margin-top: 5px; }
+.application { background: var(--brand); color: #fff; padding: 24px; position: relative; border-radius: 5px; border-top: 4px solid var(--brand-bright); }
+.application h2 { font-size: clamp(29px, 3.4vw, 42px); line-height: .99; letter-spacing: -.06em; margin: 0 0 15px; }
+.application h2 em { color: var(--brand-tint); font-style: normal; }
+.application ol { margin: 0; padding: 0; list-style: none; }
+.application li { display: grid; grid-template-columns: 27px 1fr; gap: 0 8px; padding: 12px 0; border-top: 1px solid #ffffff3b; }
+.application li span { color: var(--brand-tint); font: 12px/1.8 ui-monospace, Menlo, monospace; }
+.application li b { font-size: 15px; }
+.application li small { grid-column: 2; color: #e0f0ef; font-size: 13px; line-height: 1.3; }
+.application .text-button { color: #fff; font-size: 14px; margin-top: 11px; }
+.application .text-button:focus-visible, .admission .btn:focus-visible { outline-color: #fff; }
+.quit { color: var(--blue); font-size: 14px; }
+.quiz-panel, .box { background: #fff; border-radius: 8px; }
+.res-card, .admission { border-radius: 8px; }
+.quiz-panel { margin-top: 23px; }
+.quiz-panel .top { margin-top: 16px; }
+.result-grid { margin-top: 23px; }
+.opt { border-radius: 6px; }
+.opt::before { border-color: #789a98; }
+.opt:not(:disabled):hover { background: #eaf5f3; border-color: #9dc2bd; }
+.opt.sel { background: var(--brand-tint); border-color: var(--brand); }
+.opt.sel::before { border-color: var(--brand); background: var(--brand); }
+.bar, .mix .track { background: #e0eeec; }
+.bar i { background: var(--brand-bright); }
+.res-card { background-image: linear-gradient(118deg, #123c3c35, transparent); }
+.res-card .eyebrow, .res-card .tag, .admission p { color: #e0f0ef; }
+.admission .btn.primary { background: #fff; color: var(--brand); }
+.admission .btn.primary:hover { background: var(--brand-tint); }
+.site-footer { color: var(--muted); border-top: 1px solid var(--line); }
+@media (max-width: 930px) {
+  .vacancy-grid { gap: 25px; grid-template-columns: minmax(0, 1fr) 255px; }
+  .application { padding: 19px; }
+}
+@media (max-width: 700px) {
+  .site-header { padding: 12px 0; }
+  .site-header .identity b { font-size: 12px; }
+  .site-header .identity small { font-size: 10px; }
+  .site-header .site-link { font-size: 12px; }
+  .vacancy-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .vacancy-path { margin: 18px 0 13px; }
+  .vacancy-title { font-size: clamp(39px, 9.5vw, 62px); text-wrap: initial; }
+  .vacancy-subtitle { margin-bottom: 17px; }
+  .vacancy-details { grid-template-columns: minmax(0, 1fr); }
+  .application h2 br { display: none; }
+  .application h2 { margin-bottom: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="shell site-header">
+  <div class="identity"><span class="mark" aria-hidden="true">ФУ</span><span><b>Финансовый университет</b><small>Проект студентов «Управления персоналом»</small></span></div>
+  <a class="site-link" href="https://www.fa.ru/for-applicants/educational-programs/bachelor/upravlenie-personalom-o/" target="_blank" rel="noopener">О программе <span aria-hidden="true">↗</span></a>
+</header>
+<main class="shell">
+  <section class="screen on" id="start" aria-labelledby="vacancy-title">
+  <p class="vacancy-path">Абитуриентам <span aria-hidden="true">/</span> Учебная вакансия</p>
+  <div class="vacancy-grid">
+    <article>
+      <h1 class="vacancy-title" id="vacancy-title">Студент Финансового университета</h1>
+      <p class="vacancy-subtitle">«Управление персоналом»</p>
+      <dl class="vacancy-facts">
+        <div><dt>Город</dt><dd>Москва</dd></div>
+        <div><dt>Формат</dt><dd>Бакалавриат</dd></div>
+        <div><dt>Опыт</dt><dd>Опыт в HR не требуется</dd></div>
+      </dl>
+      <div class="vacancy-actions">
+        <button type="button" class="btn primary" id="go">Откликнуться <span aria-hidden="true">→</span></button>
+        <small>Тест «Какой ты HR?» · около 2 минут</small>
+      </div>
+      <div class="vacancy-body">
+        <h2>О вакансии</h2>
+        <p>Интересно, как люди попадают в команды, учатся новому и договариваются, когда что-то идёт не по плану? Примерь на себя роль HR-специалиста.</p>
+        <div class="vacancy-details">
+          <div>
+            <h2>Чем предстоит заниматься</h2>
+            <ul>
+              <li>Разбираться, как подбирать людей в команду.</li>
+              <li>Узнавать, как устроены обучение и адаптация.</li>
+              <li>Решать кейсы про конфликты и HR-данные.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Что ждём от тебя</h2>
+            <ul>
+              <li>Интерес к людям и работе в команде.</li>
+              <li>Готовность пробовать разные HR-задачи.</li>
+              <li>Любопытство к тому, как устроены компании.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="vacancy-offer">
+          <h2>Что предлагаем</h2>
+          <p>Попробовать себя в четырёх ролях HR и узнать, какие профессии и учебные темы подходят тебе по результату.</p>
+        </div>
+      </div>
+    </article>
+    <aside class="application" aria-label="Как проходит пробный отклик">
+      <h2>Тебя нанимает <br><em>будущее.</em></h2>
+      <ol>
+        <li><span>01</span><b>Вакансия</b><small>Знакомишься с программой.</small></li>
+        <li><span>02</span><b>Отклик</b><small>Отвечаешь на 10 вопросов без резюме и регистрации.</small></li>
+        <li><span>03</span><b>Результат</b><small>Узнаёшь, какие роли в HR тебе ближе.</small></li>
+      </ol>
+      <button type="button" class="text-button" id="sample">Посмотреть пример результата</button>
+    </aside>
+  </div>
+</section>
+  <section class="screen" id="quiz" aria-label="Вопросы теста">
+    <div class="quiz-panel">
+      <button type="button" class="text-button quit" id="quit">← К вакансии</button>
+      <div class="top">
+        <button type="button" class="back" id="back" aria-label="Предыдущий вопрос">←</button>
+        <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+        <span class="count" id="count" aria-live="polite">1/10</span>
+      </div>
+      <h2 class="q" id="qtext" tabindex="-1"></h2>
+      <div class="opts" id="opts"></div>
+    </div>
+  </section>
+  <section class="screen" id="result" aria-label="Результат теста">
+    <div class="result-grid">
+      <div class="res-card" id="rcard">
+        <p class="eyebrow" id="result-label">Твой HR-архетип</p>
+        <h2 id="rname" tabindex="-1"></h2>
+        <div class="tag" id="rtag"></div>
+      </div>
+      <div class="box mix"><h3>Твой микс</h3><div id="rmix"></div></div>
+      <div class="box summary-card"><h3>Какой ты</h3><p id="rdesc"></p></div>
+      <div class="box"><h3>Кем можешь работать</h3><ul id="rjobs"></ul></div>
+      <div class="box"><h3>Что тебе зайдёт в учёбе</h3><ul id="rstudy"></ul></div>
+    </div>
+    <div class="admission">
+      <div><h3>Управление персоналом</h3><p>Бакалавриат Финансового университета</p></div>
+      <a class="btn primary" id="program" href="https://www.fa.ru/for-applicants/educational-programs/bachelor/upravlenie-personalom-o/" target="_blank" rel="noopener">Как поступить <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn line" id="save">Сохранить карточку</button>
+      <button type="button" class="btn line" id="share">Поделиться</button>
+      <button type="button" class="btn line" id="again">Пройти ещё раз</button>
+      <button type="button" class="btn line" id="home">К вакансии</button>
+    </div>
+  </section>
+  <footer class="site-footer">Студенческий проект «Тебя нанимает будущее»</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+<script>
+
+// ===== АРХЕТИПЫ =====
+const T = {
+  R:{name:"Рекрутер", color:"#256569", tag:"Охотник за талантами",
+     desc:"Ты быстро видишь, кто в чём силён, и знаешь, кого с кем познакомить. Люди рядом с тобой находят своё место. В HR это умение называется «чуйка на кандидатов», и за неё компании платят очень хорошо.",
+     jobs:["Рекрутер и хантер в IT или крупной компании","Специалист по employer brand (бренду работодателя)","Менеджер по подбору в кадровом агентстве"],
+     study:["Подбор и адаптация персонала","Социальная психология: как люди принимают решения","Деловые коммуникации и интервью"]},
+  N:{name:"Наставник", color:"#006B80", tag:"Тот, кто растит людей",
+     desc:"Ты умеешь объяснять сложное простыми словами и радуешься, когда у других получается. Рядом с тобой люди растут. В HR такие люди строят обучение, наставничество и карьерные треки.",
+     jobs:["Специалист по обучению и развитию (T&D)","Менеджер корпоративного университета","Карьерный консультант"],
+     study:["Основы управления персоналом","Обучение и развитие персонала","Психология и педагогика взрослых"]},
+  A:{name:"Аналитик", color:"#087989", tag:"Видит людей через цифры",
+     desc:"Ты любишь докопаться до сути и не веришь решениям «на глаз». Ты замечаешь закономерности, которые другие пропускают. HR-аналитика — одна из самых востребованных и быстрорастущих частей профессии.",
+     jobs:["HR-аналитик","Специалист по компенсациям и льготам (C&B)","Аналитик данных о персонале"],
+     study:["Социально-экономическая статистика","HR-аналитика и метрики","Экономика труда"]},
+  M:{name:"Миротворец", color:"#406D61", tag:"Тот, кто объединяет",
+     desc:"Ты чувствуешь атмосферу в команде и умеешь договариваться. С тобой спокойно, и люди тебе доверяют. В HR такие специалисты отвечают за корпоративную культуру, вовлечённость и решают конфликты.",
+     jobs:["HR бизнес-партнёр","Специалист по корпоративной культуре и внутренним коммуникациям","Специалист по трудовым отношениям"],
+     study:["Социальная психология","Трудовое право: как защищать права сотрудников","Управление конфликтами"]}
+};
+
+// ===== ВОПРОСЫ =====
+const Q = [
+ {q:"Друг просит помочь найти подработку. Что делаешь?", a:[
+   ["R","Сразу кидаю пару вакансий и знакомого, который там работает"],
+   ["N","Спрашиваю, чему он хочет научиться, и помогаю выбрать"],
+   ["A","Делаю табличку по разным вариантам, сравниваю оплату, график и время на дорогу"],
+   ["M","Узнаю, где нормальный коллектив, чтобы ему было комфортно"]]},
+ {q:"Групповой проект буксует. Ты…", a:[
+   ["R","Перераспределяю роли: кто в чём сильнее"],
+   ["N","Объясняю тому, кто застрял, как сделать его часть"],
+   ["A","Смотрю, на что уходит больше всего времени и что тормозит работу"],
+   ["M","Собираю всех и выясняю, кто на кого обиделся"]]},
+ {q:"Какой формат шоу тебе больше нравится?", a:[
+   ["R","Кастинги и шоу талантов"],
+   ["N","Истории, как кто-то с нуля стал профи"],
+   ["A","Детективы, где всё решают улики"],
+   ["M","Ситкомы про дружную компанию"]]},
+ {q:"Твой суперскилл в компании друзей:", a:[
+   ["R","Знаю, кого с кем познакомить"],
+   ["N","Объясняю сложное простыми словами"],
+   ["A","Замечаю то, что другие пропустили"],
+   ["M","Мирю тех, кто поссорился"]]},
+ {q:"Тебе поручили организовать выпускной. С чего начнёшь?", a:[
+   ["R","Найду самых талантливых ведущих и артистов"],
+   ["N","Распределю задачи так, чтобы каждый попробовал что-то новое и чему-то научился"],
+   ["A","Проведу опрос и посчитаю бюджет"],
+   ["M","Позабочусь, чтобы всем было комфортно и никто не чувствовал себя лишним"]]},
+ {q:"Что тебя бесит больше всего?", a:[
+   ["R","Когда классный человек сидит не на своём месте"],
+   ["N","Когда ничего не объясняют, а потом ругают"],
+   ["A","Решения «на глаз», без фактов"],
+   ["M","Токсичная атмосфера"]]},
+ {q:"Если в классе появился новенький, ты…", a:[
+   ["R","Понимаешь, с кем ему будет интересно, и знакомишь"],
+   ["N","Показываешь, где что, и рассказываешь правила выживания"],
+   ["A","Сначала наблюдаешь и делаешь выводы"],
+   ["M","Следишь, чтобы его никто не задевал"]]},
+ {q:"Какую похвалу тебе приятнее всего услышать?", a:[
+   ["R","«У тебя чуйка на людей»"],
+   ["N","«Благодаря тебе я разобрался»"],
+   ["A","«Как ты это вычислил?!»"],
+   ["M","«С тобой спокойно»"]]},
+ {q:"Ты играешь в командную игру. Твоя роль:", a:[
+   ["R","Капитан, который собирает состав"],
+   ["N","Тот, кто учит новичков"],
+   ["A","Стратег, который считает ходы"],
+   ["M","Тот, кто держит команду вместе после проигрыша"]]},
+ {q:"Через 10 лет ты…", a:[
+   ["R","Находишь звёзд для топовых компаний"],
+   ["N","Руководишь корпоративным университетом"],
+   ["A","Строишь дашборды и знаешь, почему люди увольняются"],
+   ["M","Отвечаешь за культуру компании, где все хотят работать"]]}
+];
+
+// ===== ЛОГИКА =====
+const $ = id => document.getElementById(id);
+let i = 0, ans = [];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+const order = Q.map(x=>shuffle(x.a));
+
+function render(){
+  $('count').textContent = (i+1)+'/'+Q.length;
+  $('prog').style.width = (i/Q.length*100)+'%';
+  $('qtext').textContent = Q[i].q;
+  $('back').disabled = i===0;
+  const box = $('opts'); box.innerHTML='';
+  order[i].forEach(([k,t])=>{
+    const b=document.createElement('button'); b.className='opt'+(ans[i]===k?' sel':''); b.textContent=t;
+    b.onclick=()=>{
+      if (b.disabled) return;
+      for (const option of box.children) {
+        option.disabled = true;
+        option.classList.remove('sel');
+      }
+      $('back').disabled = true;
+      ans[i] = k;
+      b.classList.add('sel');
+      setTimeout(()=>{
+        if (i===Q.length-1) { finish(); return; }
+        i++;
+        render();
+      },220);
+    };
+    box.appendChild(b);
+  });
+}
+function finish(){
+  $('prog').style.width='100%';
+  const sc={R:0,N:0,A:0,M:0}; ans.forEach(k=>sc[k]++);
+  const ranked = Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
+  const leaders = ranked.filter(k=>sc[k]===sc[ranked[0]]).map(k=>T[k]);
+  const t = leaders.length===1 ? leaders[0] : {
+    name: 'HR-микс',
+    color: '#256569',
+    tag: leaders.map(role=>role.name).join(' + '),
+    desc: 'Эти роли набрали одинаковое число баллов. Тебе могут подойти задачи из нескольких направлений HR.',
+    jobs: leaders.map(role=>role.jobs[0]),
+    study: leaders.map(role=>role.study[0])
+  };
+  $('rcard').style.background=t.color;
+  $('rname').textContent=t.name; $('rtag').textContent=t.tag; $('rdesc').textContent=t.desc;
+  $('rjobs').innerHTML=t.jobs.map(x=>'<li>'+x+'</li>').join('');
+  $('rstudy').innerHTML=t.study.map(x=>'<li>'+x+'</li>').join('');
+  $('rmix').innerHTML=ranked.map(k=>{
+    const p=Math.round(sc[k]/Q.length*100);
+    return `<div class="row"><span>${T[k].name}</span><div class="track"><i style="width:${p}%;background:${T[k].color}"></i></div><span class="pct">${p}%</span></div>`}).join('');
+  window._res={profile:t,sc};
+  show('result'); $('rname').focus();
+}
+$('go').onclick=()=>{i=0;ans=[];$('result-label').textContent='Твой HR-архетип';render();show('quiz');$('qtext').focus()};
+$('back').onclick=()=>{if(!$('back').disabled){i--;render()}};
+$('again').onclick=()=>{i=0;ans=[];$('result-label').textContent='Твой HR-архетип';render();show('quiz');$('qtext').focus()};
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+
+// ===== КАРТОЧКА =====
+function wrapText(ctx,text,x,y,maxW,lh){
+  const words=text.split(' ');let line='';
+  for(const w of words){const test=line?line+' '+w:w; if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,y);line=w;y+=lh}else line=test}
+  ctx.fillText(line,x,y); return y;
+}
+function drawCard(){
+  const {profile:t,sc}=window._res, c=$('cv'), x=c.getContext('2d');
+  const F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  x.fillStyle=t.color; x.fillRect(0,0,1080,1350);
+  x.fillStyle='rgba(255,255,255,.12)'; x.beginPath(); x.arc(960,140,260,0,7); x.fill(); x.beginPath(); x.arc(80,1250,200,0,7); x.fill();
+  x.fillStyle='#fff';
+  x.font='700 34px '+F; x.fillText('МОЙ HR-АРХЕТИП',90,170);
+  x.font='800 120px '+F; x.fillText(t.name,90,330);
+  x.font='500 48px '+F; const tagEnd = wrapText(x,t.tag,90,410,900,56);
+  x.font='400 36px '+F; x.globalAlpha=.95; wrapText(x,t.desc.split('. ')[0]+'.',90,tagEnd+110,900,52); x.globalAlpha=1;
+  // mix
+  let y=820; x.font='700 34px '+F; x.fillText('Мой микс',90,y); y+=50;
+  Object.keys(sc).sort((a,b)=>sc[b]-sc[a]).forEach(k=>{
+    const p=sc[k]/Q.length; x.font='400 32px '+F; x.fillStyle='#fff'; x.fillText(T[k].name,90,y+28);
+    x.fillStyle='rgba(255,255,255,.25)'; x.fillRect(380,y,520,26);
+    x.fillStyle='#fff'; x.fillRect(380,y,Math.max(8,520*p),26);
+    x.font='700 32px '+F; x.fillText(Math.round(p*100)+'%',920,y+26); y+=62;
+  });
+  x.font='700 36px '+F; x.fillText('А какой HR ты? Пройди тест:',90,1220);
+  x.font='400 32px '+F; x.fillText("osolntseva15-bot.github.io/Hrtest/vacancy/",90,1270);
+  return c;
+}
+$('save').onclick=async()=>{
+  const c=drawCard();
+  c.toBlob(async blob=>{
+    const file=new File([blob],'hr-archetype.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:'Мой HR-архетип'});return}catch(e){if(e.name==='AbortError')return}
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hr-archetype.png';document.body.appendChild(a);a.click();a.remove();
+    toast('Карточка сохранена');
+  },'image/png');
+};
+$('share').onclick=async()=>{
+  const t=window._res.profile, url="https://osolntseva15-bot.github.io/Hrtest/vacancy/";
+  const text='Мой результат — '+t.name+' ('+t.tag+'). А какой HR ты?';
+  if(navigator.share){try{await navigator.share({title:'Какой ты HR?',text,url});return}catch(e){if(e.name==='AbortError')return}}
+  window.open('https://vk.com/share.php?url='+encodeURIComponent(url)+'&title='+encodeURIComponent(text),'_blank');
+};
+
+$('sample').onclick=()=>{
+  ans=['R','R','R','R','R','N','N','N','N','N'];
+  $('result-label').textContent='Пример результата';
+  finish();
+};
+$('home').onclick=()=>{show('start');$('go').focus()};
+
+$('quit').onclick=$('home').onclick;
+
+</script>
+</body>
+</html>
