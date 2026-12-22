@@ -109,9 +109,9 @@ h1 span{color:var(--accent);box-shadow:inset 0 -.28em 0 rgba(227,162,26,.45)}
     <div class="box"><h3>Кем можешь работать</h3><ul id="rjobs"></ul></div>
     <div class="box"><h3>Что тебе зайдёт в учёбе на HR</h3><ul id="rstudy"></ul></div>
     <div class="box mix"><h3>Твой микс</h3><div id="rmix"></div></div>
+    <a class="btn sec" id="program" href="https://www.fa.ru/for-applicants/educational-programs/bachelor/upravlenie-personalom-o/" target="_blank" rel="noopener">Как поступить на «Управление персоналом»</a>
     <button class="btn main" id="save">Сохранить карточку</button>
     <button class="btn vk" id="share">Поделиться</button>
-    <a class="btn sec" id="program" target="_blank" rel="noopener">Узнать про программу «Управление персоналом»</a>
     <button class="btn sec" id="again">Пройти ещё раз</button>
   </section>
 
@@ -121,9 +121,6 @@ h1 span{color:var(--accent);box-shadow:inset 0 -.28em 0 rgba(227,162,26,.45)}
 <canvas id="cv" width="1080" height="1350" style="display:none"></canvas>
 
 <script>
-// ===== НАСТРОЙКИ (можно менять) =====
-const PROGRAM_URL = "https://www.fa.ru/for-applicants/educational-programs/bachelor/"; // ссылка на страницу программы или сообщество ВК
-
 // ===== АРХЕТИПЫ =====
 const T = {
   R:{name:"Рекрутер", color:"#1F5BD6", tag:"Охотник за талантами",
@@ -213,29 +210,50 @@ function render(){
   const box = $('opts'); box.innerHTML='';
   order[i].forEach(([k,t])=>{
     const b=document.createElement('button'); b.className='opt'+(ans[i]===k?' sel':''); b.textContent=t;
-    b.onclick=()=>{ans[i]=k;b.classList.add('sel');setTimeout(()=>{ if(i<Q.length-1){i++;render()} else finish() },220)};
+    b.onclick=()=>{
+      if (b.disabled) return;
+      for (const option of box.children) {
+        option.disabled = true;
+        option.classList.remove('sel');
+      }
+      $('back').disabled = true;
+      ans[i] = k;
+      b.classList.add('sel');
+      setTimeout(()=>{
+        if (i===Q.length-1) { finish(); return; }
+        i++;
+        render();
+      },220);
+    };
     box.appendChild(b);
   });
 }
 function finish(){
   $('prog').style.width='100%';
   const sc={R:0,N:0,A:0,M:0}; ans.forEach(k=>sc[k]++);
-  const best = Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];
-  const t=T[best];
+  const ranked = Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);
+  const leaders = ranked.filter(k=>sc[k]===sc[ranked[0]]).map(k=>T[k]);
+  const t = leaders.length===1 ? leaders[0] : {
+    name: 'HR-микс',
+    color: '#0B2D6B',
+    tag: leaders.map(role=>role.name).join(' + '),
+    desc: 'Эти роли набрали одинаковое число баллов. Тебе могут подойти задачи из нескольких направлений HR.',
+    jobs: leaders.map(role=>role.jobs[0]),
+    study: leaders.map(role=>role.study[0])
+  };
   $('rcard').style.background=t.color;
   $('rname').textContent=t.name; $('rtag').textContent=t.tag; $('rdesc').textContent=t.desc;
   $('rjobs').innerHTML=t.jobs.map(x=>'<li>'+x+'</li>').join('');
   $('rstudy').innerHTML=t.study.map(x=>'<li>'+x+'</li>').join('');
-  $('rmix').innerHTML=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]).map(k=>{
+  $('rmix').innerHTML=ranked.map(k=>{
     const p=Math.round(sc[k]/Q.length*100);
     return `<div class="row"><span>${T[k].name}</span><div class="track"><i style="width:${p}%;background:${T[k].color}"></i></div><span class="pct">${p}%</span></div>`}).join('');
-  window._res={best,sc};
+  window._res={profile:t,sc};
   show('result');
 }
 $('go').onclick=()=>{i=0;ans=[];render();show('quiz')};
-$('back').onclick=()=>{if(i>0){i--;render()}};
+$('back').onclick=()=>{if(!$('back').disabled){i--;render()}};
 $('again').onclick=()=>{i=0;ans=[];render();show('quiz')};
-$('program').href=PROGRAM_URL;
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 
@@ -246,15 +264,15 @@ function wrapText(ctx,text,x,y,maxW,lh){
   ctx.fillText(line,x,y); return y;
 }
 function drawCard(){
-  const {best,sc}=window._res, t=T[best], c=$('cv'), x=c.getContext('2d');
+  const {profile:t,sc}=window._res, c=$('cv'), x=c.getContext('2d');
   const F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
   x.fillStyle=t.color; x.fillRect(0,0,1080,1350);
   x.fillStyle='rgba(255,255,255,.12)'; x.beginPath(); x.arc(960,140,260,0,7); x.fill(); x.beginPath(); x.arc(80,1250,200,0,7); x.fill();
   x.fillStyle='#fff';
   x.font='700 34px '+F; x.fillText('МОЙ HR-АРХЕТИП',90,170);
   x.font='800 120px '+F; x.fillText(t.name,90,330);
-  x.font='500 48px '+F; x.fillText(t.tag,90,410);
-  x.font='400 36px '+F; x.globalAlpha=.95; wrapText(x,t.desc.split('. ')[0]+'.',90,520,900,52); x.globalAlpha=1;
+  x.font='500 48px '+F; const tagEnd = wrapText(x,t.tag,90,410,900,56);
+  x.font='400 36px '+F; x.globalAlpha=.95; wrapText(x,t.desc.split('. ')[0]+'.',90,tagEnd+110,900,52); x.globalAlpha=1;
   // mix
   let y=820; x.font='700 34px '+F; x.fillText('Мой микс',90,y); y+=50;
   Object.keys(sc).sort((a,b)=>sc[b]-sc[a]).forEach(k=>{
@@ -279,8 +297,8 @@ $('save').onclick=async()=>{
   },'image/png');
 };
 $('share').onclick=async()=>{
-  const t=T[window._res.best], url=location.href.split('#')[0];
-  const text='Я '+t.name+' — '+t.tag.toLowerCase()+'. А какой HR ты?';
+  const t=window._res.profile, url=location.href.split('#')[0];
+  const text='Мой результат — '+t.name+' ('+t.tag+'). А какой HR ты?';
   if(navigator.share){try{await navigator.share({title:'Какой ты HR?',text,url});return}catch(e){if(e.name==='AbortError')return}}
   window.open('https://vk.com/share.php?url='+encodeURIComponent(url)+'&title='+encodeURIComponent(text),'_blank');
 };
